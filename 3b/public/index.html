@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Portal | Node CRUD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="container">
+    <header>
+      <h1>User Portal</h1>
+      <p>A simple CRUD application with Node.js & MongoDB</p>
+    </header>
+
+    <div id="alert-container"></div>
+
+    <!-- Authentication Section (Login / Register) -->
+    <div id="auth-section" class="card fade-in">
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-login">Login</button>
+        <button class="tab-btn" id="tab-register">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="form-container">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" required placeholder="Enter your email">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required placeholder="Enter your password">
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="form-container hidden">
+        <div class="form-group">
+          <label for="reg-name">Name</label>
+          <input type="text" id="reg-name" required placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" required placeholder="Enter your email">
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" required placeholder="Create a password (min 6 chars)" minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary">Register</button>
+      </form>
+    </div>
+
+    <!-- Profile Section (Read, Update, Delete) -->
+    <div id="profile-section" class="card hidden">
+      <div class="profile-header">
+        <h2>Welcome, <span id="user-display-name">User</span>!</h2>
+        <button id="logout-btn" class="btn btn-outline">Logout</button>
+      </div>
+
+      <div class="profile-details">
+        <h3>Your Profile Data</h3>
+        <p><strong>ID:</strong> <span id="user-id"></span></p>
+        <p><strong>Email:</strong> <span id="user-email-display"></span></p>
+      </div>
+
+      <hr>
+
+      <h3>Update Profile</h3>
+      <form id="update-form" class="form-container">
+        <div class="form-group">
+          <label for="update-name">Name</label>
+          <input type="text" id="update-name" required>
+        </div>
+        <div class="form-group">
+          <label for="update-email">Email</label>
+          <input type="email" id="update-email" required>
+        </div>
+        <button type="submit" class="btn btn-success">Update Data</button>
+      </form>
+
+      <hr>
+      
+      <div class="danger-zone">
+        <h3>Danger Zone</h3>
+        <p>Once you delete your account, there is no going back. Please be certain.</p>
+        <button id="delete-btn" class="btn btn-danger">Delete Account</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
